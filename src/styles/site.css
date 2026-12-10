@@ -1666,7 +1666,7 @@ sup a:hover {
 /* Footer */
 .foot {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) repeat(5, minmax(0, 1fr));
   gap: 32px;
   padding-top: 40px;
   padding-bottom: 72px;
@@ -2050,4 +2050,21 @@ sup a:hover {
   .foot {
     padding-bottom: 48px;
   }
+}
+
+/* Legal pages: the draft note sits above the title in amber, with no frame. */
+.legal .draft {
+  margin-bottom: 28px;
+  color: var(--amber);
+  font-size: 15px;
+}
+
+.legal .draft b {
+  color: var(--amber);
+}
+
+.legal-links {
+  margin-top: 56px;
+  font-size: 14px;
+  color: var(--fa);
 }
