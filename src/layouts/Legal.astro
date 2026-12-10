@@ -1,0 +1,33 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  frontmatter: { title: string; heading: string; description: string; updated: string };
+}
+
+const { title, heading, description, updated } = Astro.props.frontmatter;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: heading,
+  description,
+  dateModified: updated,
+  publisher: { "@type": "Organization", name: "Aeon Entertainment, Inc." },
+};
+---
+
+<Base {title} {description} {jsonLd}>
+  <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
+  <article class="prose legal">
+    <p class="draft" role="note">
+      <b>Draft.</b> This page has not been reviewed by a lawyer yet. It says what we intend, in plain words, and will change
+      before paid plans go on sale.
+    </p>
+    <h1>{heading}</h1>
+    <p class="mono updated">UPDATED {updated}</p>
+    <slot />
+    <p class="legal-links">
+      <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a>
+    </p>
+  </article>
+</Base>
