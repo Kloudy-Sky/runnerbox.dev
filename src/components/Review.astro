@@ -1,0 +1,168 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const facts = [
+  [
+    "A summary comment, kept current.",
+    "One comment per pull request, rewritten on each review: a headline, a confidence score, what the change does, how it flows, and each finding as P1 or P2.",
+  ],
+  ["Findings on the changed lines.", "Each one left where it points, with the rule it breaks quoted when there is one."],
+  [
+    "A status check per base branch.",
+    "<code>RunnerBox review / main</code> fails while a review has a P1, so a branch rule can hold the merge.",
+  ],
+  [
+    "Posted as RunnerBox, with Connect.",
+    "A machine linked to Runnerbox Connect posts as the RunnerBox GitHub App. Without Connect, it posts through your own GitHub sign-in, under your name.",
+  ],
+  [
+    "Limits you set.",
+    "40 automatic reviews a day and 3,000 changed lines a review by default, both adjustable. Pressing Review is never held back.",
+  ],
+];
+
+const rules = [
+  [
+    "<code>AGENTS.md</code> and <code>CLAUDE.md</code>",
+    "At the root and in every directory the diff touches. A broken rule is a finding only when it plainly applies to the changed lines.",
+  ],
+  [
+    "A review brief, if you want one",
+    "Markdown files in <code>.runnerbox/review/</code>, read at the base branch, so a pull request can't rewrite what it's reviewed under.",
+  ],
+  ["Memory", "Rules you write and findings you mark as not a problem. Every later review of that repository is told them."],
+];
+
+const path = [
+  ["Your machine", "Fetches the pull request's head commit as git objects, with nothing checked out and nothing from it run."],
+  [
+    "Anthropic",
+    "The diff and the files the reviewer reads go to Claude under your account and your terms with Anthropic.",
+  ],
+  ["GitHub", "The comment, the line findings and the status."],
+  ["runnerbox", "Nothing. No runnerbox server sees your code, and Connect's relay never carries app traffic."],
+];
+---
+
+<section class="sec" id="review" aria-labelledby="review-title">
+  <SectionHead id="review" kicker="Code review" title="What lands on the pull request.">
+    Opened or pushed, a pull request on a repository you turned on is reviewed on its own. Review does the same for any
+    other. Three things come back to GitHub.
+  </SectionHead>
+
+  <div class="split">
+    <figure class="drawing">
+      <div
+        class="window pr"
+        role="img"
+        aria-label="A pull request with a RunnerBox summary comment, a finding on a changed line, and a failing RunnerBox review status check"
+      >
+        <div class="pr-title">
+          <b>Ask for consent before the payment form</b>
+          <span>example/web #241 · feat/consent into main</span>
+        </div>
+        <div class="comment">
+          <div class="who"><span class="avatar">rb</span><b>RunnerBox</b><span class="bot">bot</span> commented</div>
+          <div class="comment-body">
+            <b class="headline">Fix 1 before merging</b>
+            <span class="meta">Confidence 3 of 5 · medium impact</span>
+            <span class="sub">What this change does</span>
+            <span>Moves the payment form behind a consent check: the form mounts only after the banner is accepted.</span>
+            <span class="sub">How it flows</span>
+            <svg class="flow" viewBox="0 0 420 96" aria-hidden="true">
+              <g font-size="11" fill="#fff">
+                <rect x="14" y="8" width="96" height="20" rx="4" fill="rgba(255,255,255,.08)"></rect>
+                <text x="62" y="22" text-anchor="middle">ConsentBanner</text>
+                <rect x="162" y="8" width="96" height="20" rx="4" fill="rgba(255,255,255,.08)"></rect>
+                <text x="210" y="22" text-anchor="middle">useConsent</text>
+                <rect x="310" y="8" width="96" height="20" rx="4" fill="rgba(255,255,255,.08)"></rect>
+                <text x="358" y="22" text-anchor="middle">PaymentForm</text>
+                <g stroke="rgba(255,255,255,.18)">
+                  <line x1="62" y1="28" x2="62" y2="92"></line>
+                  <line x1="210" y1="28" x2="210" y2="92"></line>
+                  <line x1="358" y1="28" x2="358" y2="92"></line>
+                </g>
+                <g stroke="#60a5fa">
+                  <line x1="62" y1="50" x2="204" y2="50"></line>
+                  <line x1="210" y1="76" x2="352" y2="76"></line>
+                </g>
+                <path d="M204 46 L210 50 L204 54Z M352 72 L358 76 L352 80Z" fill="#60a5fa"></path>
+                <text x="136" y="44" text-anchor="middle" fill="rgba(255,255,255,.7)">accepted</text>
+                <text x="284" y="70" text-anchor="middle" fill="rgba(255,255,255,.7)">mount the form</text>
+              </g>
+            </svg>
+            <span class="finding"><b class="p1">P1</b> The checkout test clicks Pay before consent is accepted</span>
+            <span class="rule">Rule it breaks: “Every end-to-end test seeds consent through the fixture.”</span>
+            <span class="meta">Reviewed commit <code>3f9c2a1</code>. Posted by RunnerBox.</span>
+          </div>
+        </div>
+        <div class="diff">
+          <div class="file">tests/checkout.spec.ts</div>
+          <div class="ln"><span>41</span><span></span><span>  await page.goto('/checkout')</span></div>
+          <div class="ln add"><span>42</span><span>+</span><span>  await page.getByRole('button', {"{"} name: 'Pay' {"}"}).click()</span></div>
+          <div class="line-note">
+            <span class="meta"><b>RunnerBox</b> on line 42</span>
+            <span><b class="p1">P1</b> Accept the banner first, or seed consent through the fixture.</span>
+          </div>
+        </div>
+        <div class="checks">
+          <div><span class="dot no"></span><b>RunnerBox review / main</b><span>Failing while a P1 stands</span><em>Required</em></div>
+          <div><span class="dot ok"></span><b>test</b><span>Passed on build-box in 2m 41s</span><em></em></div>
+        </div>
+      </div>
+      <figcaption>Drawn with example data.</figcaption>
+    </figure>
+    <dl class="facts">
+      {
+        facts.map(([term, detail]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd set:html={detail} />
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <h3 class="sub-head">It reads your rules, not ours</h3>
+  <dl class="grid3">
+    {
+      rules.map(([term, detail]) => (
+        <div>
+          <dt set:html={term} />
+          <dd set:html={detail} />
+        </div>
+      ))
+    }
+  </dl>
+
+  <h3 class="sub-head">Where your code goes, and what it costs</h3>
+  <div class="split reverse">
+    <dl class="path">
+      {
+        path.map(([term, detail]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <dl class="facts">
+      <div>
+        <dt>Cost is your Claude usage.</dt>
+        <dd>
+          On a Pro or Max plan, reviews draw on the plan's limits; on an API key, you pay per token. No per-review or
+          per-seat fee on top.
+        </dd>
+      </div>
+      <div>
+        <dt>Not yet measured: usage per review.</dt>
+        <dd class="eg-text">
+          We haven't published how much of a plan a typical review uses. Until we do, the bill below assumes one Max
+          plan and says so.
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,116 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+// Last 20 runs of each job: p passed, x failed, r passed on retry.
+const runs = [
+  { job: "e2e (chromium)", median: "6m 10s", width: 58, slower: true, last: "ppxppprpppxppppprppp" },
+  { job: "build", median: "2m 58s", width: 28, slower: false, last: "pppppppppppppppppppp" },
+  { job: "test", median: "2m 41s", width: 26, slower: false, last: "pppppxpppppppppppppp" },
+];
+
+const inbox = [
+  { tone: "no", title: "e2e (chromium) keeps passing only on retry", when: "2h", detail: "Same test, 3 of the last 10 runs." },
+  { tone: "warn", title: "Review found a P1 on example/web #241", when: "4m", detail: "Posted on the pull request." },
+  { tone: "wait", title: "build-box waited for memory twice today", when: "1h", detail: "A thread can explain why." },
+];
+
+const flaky = [
+  ["checkout › applies a coupon", "example/web", "6 runs"],
+  ["sync › resumes after a drop", "example/api", "3 runs"],
+  ["upload › large file", "example/web", "2 runs"],
+];
+
+const more = [
+  [
+    "Ask why it failed",
+    "A thread reads the log, the steps and the history with read-only tools. One click reproduces the job in a container.",
+  ],
+  ["Your agents read it too", "The same history and runner state over MCP, with a read-only token you can revoke."],
+  ["Alerts", "A job failed, ran slow or waited long, or a review found a P1. In the app, and in Slack through Connect."],
+];
+---
+
+<section class="sec" id="app" aria-labelledby="app-title">
+  <SectionHead id="app" kicker="The app" title="Every job and every review, remembered.">
+    One history across your machines and GitHub-hosted. It says what needs you in plain words, and counts the rest.
+  </SectionHead>
+
+  <figure class="drawing">
+    <div class="window views" role="img" aria-label="The app's overview: money and minutes saved, what needs you, slow and flaky jobs, and flaky tests">
+      <div class="view">
+        <b class="view-title">Speed and cost <span>Last 30 days</span></b>
+        <div class="saved">
+          <span><b class="num">$61.20</b>saved on your machines</span>
+          <span><b class="num">10,200</b>minutes on your machines</span>
+          <span><b class="num">14s</b>typical wait for a runner</span>
+        </div>
+        <span class="meta">Priced at GitHub's published per-minute rates for the same size of runner.</span>
+      </div>
+      <div class="view">
+        <b class="view-title">Needs you</b>
+        <ul class="inbox">
+          {
+            inbox.map(({ tone, title, when, detail }) => (
+              <li>
+                <span class:list={["dot", tone]} />
+                <b>{title}</b>
+                <time>{when}</time>
+                <span>{detail}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="view">
+        <b class="view-title">Runs <span>slow and flaky, called out</span></b>
+        <div class="runs">
+          {
+            runs.map(({ job, median, width, slower, last }) => (
+              <div class="run">
+                <span>{job}</span>
+                <span class="dur">
+                  <i class:list={{ slower }} style={`width:${width}px`} />
+                  <span class="num">{median}</span>
+                </span>
+                <span class="last">
+                  {[...last].map((r) => (
+                    <i class={r} />
+                  ))}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="view">
+        <b class="view-title">Flaky tests <span>failed, then passed on retry</span></b>
+        <div class="flaky">
+          {
+            flaky.map(([test, repo, count]) => (
+              <div>
+                <span>{test}</span>
+                <span class="mu">{repo}</span>
+                <span class="num">{count}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <figcaption>Drawn with example data.</figcaption>
+  </figure>
+
+  <dl class="grid3">
+    {
+      more.map(([term, detail]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>
+            {detail}
+            {term === "Alerts" && <span class="eg"> Slack not yet deployed</span>}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

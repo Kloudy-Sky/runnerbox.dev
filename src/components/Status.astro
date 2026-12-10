@@ -1,0 +1,44 @@
+---
+import { links } from "../data/links";
+import SectionHead from "./SectionHead.astro";
+
+const status = [
+  [
+    "Runners",
+    "A container per job passed its first real test, three jobs. A VM per job passed one, four jobs. A Mac's own OS, one Mac.",
+  ],
+  [
+    "Code review",
+    "Most of its controls are tested locally against a stand-in for GitHub. The status check hasn't been tested against github.com.",
+  ],
+  [
+    "Connect and the web app",
+    "New. Most of their controls are tested locally, against stand-ins for Clerk and Cloudflare.",
+  ],
+  ["Releases", "Nightlies and release candidates; no stable release yet. Signing and notarization haven't run on a real release."],
+  ["Speed", "No benchmark yet. How fast a job runs depends on your machine."],
+  ["License", "MIT. Read every line, or change it."],
+];
+---
+
+<section class="sec" id="status" aria-labelledby="status-title">
+  <SectionHead id="status" kicker="Status" title="Early, and saying so.">
+    Read this before you point real CI at it. The README's own words: don't, yet.
+  </SectionHead>
+  <dl class="grid3">
+    {
+      status.map(([term, detail]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="acts closing">
+    <a class="btn lg" href={links.releases}>Download for macOS</a>
+    <a class="btn lg quiet" href={links.releases}>Linux</a>
+    <a class="text-link" href={links.app}>Open the web app</a>
+    <a class="text-link" href={links.threatModel}>Read the threat model</a>
+  </div>
+</section>

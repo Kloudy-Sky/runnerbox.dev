@@ -1,0 +1,27 @@
+---
+import { links } from "../data/links";
+import Mark from "./Mark.astro";
+
+const home = Astro.url.pathname === "/";
+const at = (hash: string) => (home ? hash : `/${hash}`);
+const nav = [
+  ["Code review", "#review"],
+  ["Runners", "#runners"],
+  ["Pricing", "#bill"],
+  ["Compare", "#compare"],
+  ["Security", "#security"],
+  ["Connect", "#connect"],
+] as const;
+---
+
+<header class="topbar wrap">
+  <a class="mark" href="/" aria-label="runnerbox home"><Mark />runnerbox</a>
+  <nav aria-label="Main">
+    {nav.map(([label, hash]) => <a href={at(hash)}>{label}</a>)}
+  </nav>
+  <div class="topbar-end">
+    <a href={links.repo}>GitHub</a>
+    <a class="hide-sm" href={links.app}>Web app</a>
+    <a class="btn" href={links.releases}>Download</a>
+  </div>
+</header>

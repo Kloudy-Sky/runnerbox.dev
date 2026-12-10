@@ -1,0 +1,77 @@
+---
+import { options, ownedMachineTotal, pricesRead, team, usd } from "../data/bill";
+import SectionHead from "./SectionHead.astro";
+
+const assumptions = [
+  `<b>${team.developers} developers</b>, all private repositories, on GitHub Team.`,
+  `<b>${team.pullRequests} pull requests</b> a month, one review each. Re-reviews on later pushes aren't counted for any product.`,
+  `<b>${team.linuxMinutes.toLocaleString("en-US")} Linux minutes</b> a month on the smallest standard runner. No macOS minutes.`,
+  "<b>Annual CodeRabbit billing.</b> Monthly billing is $30 a developer: $150, and $222.00 in total.",
+  "<b>Greptile base reviews.</b> Plus reviews are 3 credits: $600, and $648.00 in total.",
+  "<b>Blacksmith's $0.004 is its listed Ubuntu x64 rate.</b> The pricing page doesn't tie that rate to a vCPU count.",
+  `<b>Hardware and power are examples.</b> A machine you already own makes runnerbox ${usd(ownedMachineTotal)}.`,
+  "<b>Your time isn't priced.</b> Updates are one click in the app; a host still needs the odd restart.",
+];
+---
+
+<section class="sec" id="bill" aria-labelledby="bill-title">
+  <SectionHead id="bill" kicker="The bill" title={`A month for a team of ${team.developers}, worked out.`}>
+    Runners and review together, at list prices read on {pricesRead}. runnerbox has no fee; what it costs is the machine,
+    its power and your Claude plan.
+  </SectionHead>
+
+  <div class="totals">
+    {
+      options.map(({ name, total, us }) => (
+        <p class:list={{ us }}>
+          <b class="num">{usd(total)}</b>
+          <span>{us ? `${name}, all costs counted` : name}</span>
+        </p>
+      ))
+    }
+  </div>
+
+  <table class="bill">
+    <caption class="sr-only">Each option's monthly cost, line by line</caption>
+    <thead>
+      <tr><th scope="col">Line</th><th scope="col">Arithmetic</th><th scope="col" class="v">A month</th></tr>
+    </thead>
+    {
+      options.map(({ name, lines, total, us }) => (
+        <tbody class:list={{ us }}>
+          <tr class="group">
+            <th scope="rowgroup" colspan="3">{name}</th>
+          </tr>
+          {lines.map(({ label, note, math, amount, example, unmeasured }) => (
+            <tr>
+              <th scope="row">
+                {label} {example && <span class="eg">Example</span>}
+                <small>
+                  {note} {unmeasured && <span class="eg-text">{unmeasured}</span>}
+                </small>
+              </th>
+              <td class="math num">{math}</td>
+              <td class="v num">{amount < 0 ? `−${usd(-amount)}` : usd(amount)}</td>
+            </tr>
+          ))}
+          <tr class="total">
+            <th scope="row">Total</th>
+            <td class="math num" />
+            <td class="v num">{usd(total)}</td>
+          </tr>
+        </tbody>
+      ))
+    }
+  </table>
+
+  <h3 class="sub-head">Assumptions</h3>
+  <ol class="assume">
+    {
+      assumptions.map((text) => (
+        <li>
+          <span set:html={text} />
+        </li>
+      ))
+    }
+  </ol>
+</section>

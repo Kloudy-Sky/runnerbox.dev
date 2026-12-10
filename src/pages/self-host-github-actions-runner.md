@@ -3,7 +3,7 @@ layout: ../layouts/Article.astro
 title: "How to self-host a GitHub Actions runner on an old laptop | runnerbox"
 heading: "How to self-host a GitHub Actions runner on an old laptop"
 description: "What it takes to run GitHub Actions on hardware you own: how much slower it is, how to isolate jobs from your network, and when you shouldn't do it."
-updated: "2026-11-06"
+updated: "2026-12-09"
 articleType: "TechArticle"
 ---
 
@@ -11,7 +11,7 @@ GitHub's self-hosted runners [are free to use](https://docs.github.com/en/billin
 
 ## When not to do this
 
-- **Your repo is public, unless you have to.** Any pull request could run code on your machine, and standard GitHub runners are already free there. If you have to, [read the threat model](https://github.com/Kloudy-Sky/runnerbox/blob/main/docs/threat-model.md) first, and require approval for outside contributors' workflows.
+- **Your repo is public, unless you have to.** Any pull request could run code on your machine, and standard GitHub runners are already free there. If you have to, [read the threat model](https://github.com/aeonentertainment/runnerbox/blob/main/docs/threat-model.md) first, and require approval for outside contributors' workflows.
 - **Your jobs mostly compile.** CPU-heavy checks took 4 to 8x as long on my laptop.
 - **Waiting costs more than the bill.** Paid runners are good products.
 - **You build for macOS.** A Linux box can't do it, and Mac builds were 57% of my bill.
@@ -80,8 +80,8 @@ Keep production deploys and signed releases on hosted runners.
 
 ## What this doesn't protect
 
-Only the container is thrown away. The VM persists, and concurrent jobs share its kernel, so a container escape could read a neighboring job's secrets. Jobs can also reach the whole internet, so a job can send out anything it can read, including its own secrets. The [threat model](https://github.com/Kloudy-Sky/runnerbox/blob/main/docs/threat-model.md) has the full list. Read it before you run this.
+Only the container is thrown away. The VM persists, and concurrent jobs share its kernel, so a container escape could read a neighboring job's secrets. Jobs can also reach the whole internet, so a job can send out anything it can read, including its own secrets. The [threat model](https://github.com/aeonentertainment/runnerbox/blob/main/docs/threat-model.md) has the full list. Read it before you run this.
 
 ## Using runnerbox
 
-[runnerbox](https://github.com/Kloudy-Sky/runnerbox) is this setup as open source. `runnerbox report` works today. `runnerbox up`, the launcher, is written and unit tested, but it hasn't run a real job yet, and VM setup isn't scripted, so don't point real CI at it. Fork it, or take the idea and build your own.
+[runnerbox](https://github.com/aeonentertainment/runnerbox) is this setup as open source. `runnerbox report` works today. `runnerbox up`, the launcher, has passed its first real test, three jobs on a test repository, and VM setup is scripted. It's still early, so don't point real CI at it yet. Fork it, or take the idea and build your own.

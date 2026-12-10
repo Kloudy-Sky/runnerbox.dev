@@ -1,0 +1,8 @@
+---
+import type { Place } from "../data/setup";
+
+const { place } = Astro.props as { place: Place };
+const tone = { App: "app", GitHub: "gh", Terminal: "term", "In the VM": "term", Editor: "term" }[place];
+---
+
+<span class:list={["place", tone]}>{place}</span>

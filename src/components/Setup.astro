@@ -1,0 +1,49 @@
+---
+import { reviewSteps, runnerSteps } from "../data/setup";
+import Place from "./Place.astro";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section class="sec" id="setup" aria-labelledby="setup-title">
+  <SectionHead id="setup" kicker="Setup" title="Runners take a prepared Linux host.">
+    On a Linux machine with KVM, or an Apple silicon Mac. These steps come after the {reviewSteps.length} for code
+    review <a href="#first-title">above</a>. Every command is written out, and the app takes over once the host is ready.
+  </SectionHead>
+
+  <div class="split">
+    <div>
+      <p class="who"><b>Terminal work today.</b> Plan on someone comfortable with Linux, sudo and a VM.</p>
+      <ol class="step-list">
+        {
+          runnerSteps.map((step, index) => (
+            <li>
+              <span class="step-n num">{String(index + 1).padStart(2, "0")}</span>
+              <Place place={step.place} />
+              <span class="step-t" set:html={step.html} />
+              {step.detail && <span class="step-d" set:html={step.detail} />}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="fine">
+        On a Mac: <code>host render</code>, read and run its <code>setup.sh</code> with sudo, then <code>up</code>.
+      </p>
+    </div>
+    <dl class="facts">
+      <div>
+        <dt>What the app does for you</dt>
+        <dd>
+          Shows the next command, pairs, signs in to GitHub, turns reviews on, writes the workflow patch, sets the
+          variable, updates every machine, and tells you which machine needs attention.
+        </dd>
+      </div>
+      <div>
+        <dt>What it doesn't, yet</dt>
+        <dd>
+          Prepare a host for runners. That's the steps here, run by a person. Until the app does it, we won't say runners
+          need no engineer.
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,99 @@
+---
+import tally from "../data/threat-tally.json";
+import { links } from "../data/links";
+import SectionHead from "./SectionHead.astro";
+
+const legend = [
+  ["Tested", "Tested in a real run", "s1"],
+  ["Tested in CI", "Tested in CI", "s2"],
+  ["Tested locally", "Tested locally", "s3"],
+  ["Coded", "Coded", "s4"],
+  ["Design", "Design", "s5"],
+] as const;
+const total = Object.values(tally.counts).reduce((sum, n) => sum + n, 0);
+const counted = new Date(`${tally.counted}T12:00:00Z`).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const rows = [
+  ["The token that mints runners", "A job stealing it", "s1", "Tested in a real run"],
+  ["A job's registration", "Showing up in container metadata or process lists", "s1", "Tested in a real run"],
+  ["Your host, LAN and tailnet", "A job reaching them", "s2", "Tested in CI"],
+  ["Your machine, during a review", "Code from a pull request running on it", "s3", "Tested locally"],
+  ["A repository's review brief", "A pull request rewriting what it's reviewed under", "s3", "Tested locally"],
+  ["Your Claude login", "runnerbox reading, storing or passing it on", "s4", "Coded"],
+  ["Your machine", "A stranger's pull request on a public repository", "s4", "Coded"],
+  ["A leaked release signing key", "Releases signed by whoever holds it", "s5", "Design"],
+];
+
+const unprotected = [
+  ["A VM escape", "A hypervisor bug gives a job the host, and the token that mints runners with it."],
+  ["The internet", "Jobs can reach any public address, and send out anything they can read, their own secrets included."],
+  ["Secrets you give a job", "Everything in the job can read them, including every dependency it installs."],
+  ["Cloudflare, through Connect", "The tunnel's TLS ends at Cloudflare's edge, so Cloudflare can see job history in transit."],
+];
+---
+
+<section class="sec" id="security" aria-labelledby="security-title">
+  <SectionHead id="security" kicker="Security" title="A threat model, not a badge.">
+    Every control is written down with the status it really has, including the one that's only a design.
+  </SectionHead>
+
+  <div class="tally">
+    <div class="tally-bar" aria-hidden="true">
+      {legend.map(([key, , tone]) => <i class={tone} style={`flex:${Math.max(tally.counts[key], 1.6)}`} />)}
+    </div>
+    <ul class="tally-key">
+      {
+        legend.map(([key, label, tone]) => (
+          <li>
+            <i class={tone} />
+            <b class="num">{tally.counts[key]}</b>
+            {label}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="fa small">
+      {total} controls, counted by each row's first status in the <a href={links.threatModel}>threat model</a> on {
+        counted
+      } (commit <code>{tally.commit}</code>). “Tested locally” means end-to-end against a real server, with outside services
+      faked.
+    </p>
+  </div>
+
+  <table class="tm">
+    <thead>
+      <tr><th scope="col">What's protected</th><th scope="col">From</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(([asset, threat, tone, status]) => (
+          <tr>
+            <th scope="row">{asset}</th>
+            <td class="mu">{threat}</td>
+            <td class="status">
+              <i class={tone} />
+              {status}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h3 class="sub-head">What it doesn't protect</h3>
+  <dl class="grid2">
+    {
+      unprotected.map(([term, detail]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

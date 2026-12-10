@@ -16,7 +16,7 @@ If your repo is public, you may already be done: standard GitHub-hosted runners 
 Your [billing page](https://github.com/settings/billing) shows what you've used. To see it per job, run the report. It only reads your job history from GitHub and saves it to a local file. It needs Node 22.18 or newer, plus `GITHUB_TOKEN` or a `gh` login.
 
 ```bash
-git clone https://github.com/Kloudy-Sky/runnerbox
+git clone https://github.com/aeonentertainment/runnerbox
 cd runnerbox && pnpm install
 pnpm runnerbox report --repo you/your-app
 ```

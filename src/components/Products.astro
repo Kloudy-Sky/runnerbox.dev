@@ -1,0 +1,51 @@
+---
+const products = [
+  {
+    kicker: "01 · Code review",
+    title: "A review on every pull request, on your machine.",
+    lede: "A summary comment, findings on the changed lines and a status check a branch rule can require. It runs on your Claude account and reads your repository's own rules.",
+    facts: [
+      ["No seat or credit fee", "Reviews use the Claude plan or API key you already pay for."],
+      ["Your rules", "<code>AGENTS.md</code>, <code>CLAUDE.md</code> and an optional review brief."],
+      ["Read, never run", "The pull request's code is read as git objects, nothing checked out."],
+      ["Off until you say", "Per repository, with posting and the status as separate switches."],
+    ],
+    more: ["How a review works", "#review"],
+  },
+  {
+    kicker: "02 · Runners",
+    title: "One job, one runner, then it's thrown away.",
+    lede: "A fresh container in a firewalled VM, or a VM of its own, on a Linux machine you own. macOS jobs run on your own Apple silicon Mac.",
+    facts: [
+      ["No minute fee", "GitHub doesn't bill self-hosted runner minutes today."],
+      ["One line per workflow", "Unset, a job runs on GitHub-hosted as before."],
+      ["History that answers why", "Slow steps, flaky tests, and what your machines saved."],
+      ["The token stays home", "Each job gets a single-use registration, nothing more."],
+    ],
+    more: ["How a job runs", "#runners"],
+  },
+] as const;
+---
+
+<section class="products wrap" aria-label="The two products">
+  {
+    products.map(({ kicker, title, lede, facts, more: [label, href] }) => (
+      <div class="product">
+        <p class="kk accent">{kicker}</p>
+        <h2>{title}</h2>
+        <p class="mu">{lede}</p>
+        <dl class="facts-2">
+          {facts.map(([term, detail]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd set:html={detail} />
+            </div>
+          ))}
+        </dl>
+        <a class="more" href={href}>
+          {label}
+        </a>
+      </div>
+    ))
+  }
+</section>

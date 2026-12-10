@@ -1,0 +1,51 @@
+---
+import { largestTotal, options, pricesRead, team, usd } from "../data/bill";
+import { links } from "../data/links";
+---
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kk accent">CI runners and code review</p>
+    <h1 id="hero-title">Stop paying by the minute and by the seat.</h1>
+    <p class="lede">
+      runnerbox runs your GitHub Actions jobs on a machine you own and reviews every pull request with <b
+        >your own Claude account</b
+      >. One app runs both. Open source, MIT.
+    </p>
+    <div class="acts">
+      <a class="btn lg" href={links.releases}>Download for macOS</a>
+      <a class="btn lg quiet" href={links.releases}>Linux</a>
+      <a class="text-link" href="#bill">See the arithmetic</a>
+    </div>
+    <p class="fine">
+      Free, and no account needed. You bring the machine and the Claude plan. Early software: nightly releases, no
+      stable release yet.
+    </p>
+  </div>
+
+  <figure class="hero-bill" aria-labelledby="hero-bill-title">
+    <figcaption id="hero-bill-title">
+      <span>A month for {team.developers} developers</span>
+      <span class="fa">{team.pullRequests} pull requests, {team.linuxMinutes.toLocaleString("en-US")} Linux minutes</span>
+    </figcaption>
+    <ol>
+      {
+        options.map(({ name, total, us }) => (
+          <li class:list={{ us }}>
+            <span class="name">{name}</span>
+            <span class="amount num">{usd(total)}</span>
+            <span class="meter" aria-hidden="true">
+              <i style={`width:${((total / largestTotal) * 100).toFixed(1)}%`} />
+            </span>
+            {us && (
+              <small>
+                A $1,200 machine over 3 years, its power, and one Claude Max plan. <span class="eg">Example hardware</span>
+              </small>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="fa small">List prices read {pricesRead}. Every line is worked out under <a href="#bill">The bill</a>.</p>
+  </figure>
+</section>

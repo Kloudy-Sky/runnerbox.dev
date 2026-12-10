@@ -1,0 +1,73 @@
+---
+import { links } from "../data/links";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section class="sec" id="connect" aria-labelledby="connect-title">
+  <SectionHead id="connect" kicker="Reach" title="Your machines, from your desk or anywhere.">
+    No account needed: the app pairs with each machine by address or over SSH. Runnerbox Connect is optional, for when
+    you're away or working as a team, and it's the only thing an account is for.
+  </SectionHead>
+
+  <div class="split">
+    <figure class="drawing">
+      <div class="window reach" role="img" aria-label="Three machines in the app, one reached over SSH and one through Connect's tunnel">
+        <div class="envs">
+          <span class="on"><b>build-box</b><span>This machine</span></span>
+          <span><b>studio</b><span>SSH</span></span>
+          <span><b>office-runner</b><span>Connect, Example Org</span></span>
+        </div>
+        <svg viewBox="0 0 420 90" aria-hidden="true">
+          <g font-size="12" fill="#fff">
+            <rect x="0" y="30" width="96" height="30" rx="6" fill="rgba(255,255,255,.08)"></rect>
+            <text x="48" y="49" text-anchor="middle">Your laptop</text>
+            <rect x="162" y="30" width="96" height="30" rx="6" fill="rgba(96,165,250,.16)"></rect>
+            <text x="210" y="49" text-anchor="middle" fill="#93c5fd">Tunnel</text>
+            <rect x="324" y="30" width="96" height="30" rx="6" fill="rgba(255,255,255,.08)"></rect>
+            <text x="372" y="49" text-anchor="middle">office-runner</text>
+            <line x1="100" y1="45" x2="158" y2="45" stroke="rgba(255,255,255,.4)"></line>
+            <line x1="262" y1="45" x2="320" y2="45" stroke="rgba(255,255,255,.4)"></line>
+            <text x="210" y="82" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="11">
+              the relay signs you in, never carries app traffic
+            </text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Drawn with example data.</figcaption>
+    </figure>
+    <dl class="facts">
+      <div>
+        <dt>Connect is free for 3 machines.</dt>
+        <dd>
+          One sign-in and a managed tunnel, with nothing to open on your network. Up to 3 linked machines per account,
+          and 3 per organization. Paid plans for more machines are coming.
+        </dd>
+      </div>
+      <div>
+        <dt>What it adds</dt>
+        <dd>Organizations, Slack alerts, faster job pickup, and reviews posted as the RunnerBox App.</dd>
+      </div>
+      <div>
+        <dt>What it can change</dt>
+        <dd>
+          It reads everything. An organization admin can also change review settings and memory, within the repositories
+          the owner approved. It can't run threads, reproduce a job, approve a change or update a machine.
+        </dd>
+      </div>
+      <div>
+        <dt>Desktop app</dt>
+        <dd>
+          macOS, Apple silicon and Intel. Linux, an x64 AppImage <span class="eg">not yet tried on Linux</span>. It updates
+          itself and every connected machine.
+        </dd>
+      </div>
+      <div>
+        <dt>Web app</dt>
+        <dd>
+          Open <a href={links.app}>app.runnerbox.dev</a>, or host it yourself from a release. It pairs with a machine at an
+          HTTPS address, with no account.
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>

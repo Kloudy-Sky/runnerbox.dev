@@ -1,0 +1,64 @@
+---
+import { links } from "../data/links";
+import Mark from "./Mark.astro";
+
+const home = Astro.url.pathname === "/";
+const at = (hash: string) => (home ? hash : `/${hash}`);
+const columns = [
+  {
+    title: "Product",
+    items: [
+      ["Code review", at("#review")],
+      ["Runners", at("#runners")],
+      ["Connect", at("#connect")],
+      ["Pricing", at("#bill")],
+    ],
+  },
+  {
+    title: "Trust",
+    items: [
+      ["Threat model", links.threatModel],
+      ["Compare", at("#compare")],
+      ["Status", at("#status")],
+    ],
+  },
+  {
+    title: "Get it",
+    items: [
+      ["Releases", links.releases],
+      ["Web app", links.app],
+      ["Source and docs", links.readme],
+    ],
+  },
+  {
+    title: "Read",
+    items: [
+      ["Why I built it", "/story/"],
+      ["Cut GitHub Actions costs", "/cut-github-actions-costs/"],
+      ["Self-host a runner", "/self-host-github-actions-runner/"],
+    ],
+  },
+] as const;
+---
+
+<footer class="foot wrap">
+  <div class="foot-brand">
+    <a class="mark" href="/"><Mark />runnerbox</a>
+    <p>Throwaway runners and code review on hardware you own. Open source, MIT.</p>
+    <p class="fa">© 2026 Aeon Entertainment, Inc.</p>
+  </div>
+  {
+    columns.map(({ title, items }) => (
+      <nav aria-label={title}>
+        <h2>{title}</h2>
+        <ul>
+          {items.map(([label, href]) => (
+            <li>
+              <a {href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))
+  }
+</footer>

@@ -1,0 +1,56 @@
+---
+import { pricesRead } from "../data/bill";
+import { claudePricing, sources, tables } from "../data/compare";
+import SectionHead from "./SectionHead.astro";
+---
+
+<section class="sec" id="compare" aria-labelledby="compare-title">
+  <SectionHead id="compare" kicker="Compare" title="Where it's better, and where it isn't.">
+    From each product's own public pages. Amber marks where runnerbox is weaker today.
+  </SectionHead>
+
+  {
+    tables.map(({ title, columns, rows }) => (
+      <>
+        <h3 class="sub-head">{title}</h3>
+        <table class="cmp">
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">{columns[0]}</th>
+              <th scope="col">{columns[1]}</th>
+              <th scope="col" class="us">
+                runnerbox
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ label, them, us, weaker }) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td data-label={columns[0]}>
+                  <span set:html={them[0]} />
+                </td>
+                <td data-label={columns[1]}>
+                  <span set:html={them[1]} />
+                </td>
+                <td data-label="runnerbox" class:list={["us", { weaker: weaker !== undefined }]}>
+                  <span set:html={us} />
+                  {weaker && <small>{weaker}</small>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    ))
+  }
+
+  <div class="sources">
+    <p><b>Sources, all read {pricesRead}.</b> Each product's claims are its own.</p>
+    <ol>
+      {sources.map((html, index) => <li id={`source-${index + 1}`} set:html={html} />)}
+    </ol>
+    <p set:html={claudePricing} />
+  </div>
+</section>
