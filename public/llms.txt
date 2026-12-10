@@ -1,8 +1,10 @@
 # runnerbox
 
-Free, MIT-licensed tools for seeing what your GitHub Actions cost and running CI on hardware you own.
+Throwaway GitHub Actions runners and code review on hardware you own. Free, MIT licensed, early software: nightly releases, no stable release yet.
 
+- [Home](https://www.runnerbox.dev/): what it does, every setup step, a worked monthly bill against GitHub-hosted runners, Blacksmith, CodeRabbit and Greptile, and the threat model's tally.
 - [Why I built this](https://www.runnerbox.dev/story/): six days of AI agents pushing code, $237 of CI usage at list price.
 - [Cut your GitHub Actions costs](https://www.runnerbox.dev/cut-github-actions-costs/): fixes in order of effort, with runner prices.
 - [Self-host a GitHub Actions runner](https://www.runnerbox.dev/self-host-github-actions-runner/): what it takes, how much slower it is, and when not to.
-- [Source code](https://github.com/Kloudy-Sky/runnerbox): `runnerbox report` works today. `runnerbox up` hasn't run a real job yet.
+- [Source code](https://github.com/aeonentertainment/runnerbox): the README's status section says what has run for real so far.
+- [Web app](https://app.runnerbox.dev): pairs with a machine running `runnerbox serve`. No account needed; an account is only for Runnerbox Connect.

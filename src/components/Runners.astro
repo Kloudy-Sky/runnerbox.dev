@@ -1,0 +1,130 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const bays = [
+  { job: "e2e (chromium)", where: "web feat/consent", time: "4m 12s", fill: 0.7, selected: true },
+  { job: "build", where: "api main", time: "1m 02s", fill: 0.35 },
+  { job: "test", where: "web #241", time: "2m 38s", fill: 0.88 },
+  { job: "ready", where: "slot 4", state: "idle" },
+  { job: "starting", where: "slot 5", state: "start" },
+  { job: "waiting for memory", where: "slot 6", state: "aside" },
+];
+
+const steps = [
+  { name: "Set up job", time: "2s", state: "ok" },
+  { name: "Install dependencies", time: "38s", state: "ok" },
+  { name: "Build", time: "1m 12s", state: "ok" },
+  { name: "Run Playwright", time: "2m 06s", of: "of 3m 40s", state: "go", progress: 57 },
+  { name: "Upload report", of: "usually 6s", state: "wait" },
+];
+
+const facts = [
+  ["The token stays on the host.", "A job only ever gets a single-use registration, sent on stdin."],
+  [
+    "Your network stays out of reach.",
+    "Jobs can't reach your LAN, a tailnet, the host's private addresses or cloud metadata. They can reach the internet.",
+  ],
+  [
+    "macOS on your own Mac.",
+    "As a separate user, wiped after every job. No VM around it, so it protects much less: give it only workflows you'd run by hand.",
+  ],
+  [
+    "Private repositories only, by default.",
+    "A public one is refused unless each job gets its own VM and you turn that on.",
+  ],
+];
+---
+
+<section class="sec" id="runners" aria-labelledby="runners-title">
+  <SectionHead id="runners" kicker="Runners" title="One job, one runner, then it's gone.">
+    Each job gets a fresh container in a firewalled VM, or a VM of its own, on a machine you own. Runners fill on demand
+    from one pool your GitHub organizations share.
+  </SectionHead>
+
+  <figure class="drawing">
+    <div class="window app" role="img" aria-label="The Runners view: a machine with six runner slots, one job open with its steps and memory">
+      <div class="app-side">
+        <span class="env"><b>build-box</b><span>This machine</span></span>
+        <span>Overview</span><span class="on">Runners</span><span>Runs</span><span>Speed and cost</span><span
+          >Flaky tests</span
+        ><span>Pull requests</span><span>Reviews</span>
+      </div>
+      <div class="app-main">
+        <div class="app-bar"><b>Runners</b><span>Last hour</span></div>
+        <div class="machine">
+          <b>build-box <span>Linux VM, 6 slots</span></b>
+          <div class="bays">
+            {
+              bays.map(({ job, where, time, fill, selected, state }) => (
+                <div class:list={["bay", state, { selected }]}>
+                  <div class="well">{fill && <div class="fill" style={`--f:${fill}`} />}</div>
+                  <span class:list={["bay-job", { mu: state === "idle" || state === "start" }]}>{job}</span>
+                  <span class="bay-where">{where}</span>
+                  {time && <span class="bay-time num">{time}</span>}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="machine">
+          <b>studio <span>Mac, its own OS, 1 slot</span></b>
+          <div class="bays">
+            <div class="bay">
+              <div class="well"><div class="fill" style="--f:.5"></div></div>
+              <span class="bay-job">sign and notarize</span><span class="bay-where">example/app v2.3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-job">
+        <b class="job-title">e2e (chromium)</b>
+        <span class="meta">example/web feat/consent, build-box slot 1</span>
+        <ol class="job-steps">
+          {
+            steps.map(({ name, time, of, state, progress }) => (
+              <li class={state}>
+                <span class:list={["dot", state]} />
+                <span class="step-name">{name}</span>
+                <span class="num">{time}</span>
+                <span class="num fa">{of}</span>
+                {progress && (
+                  <span class="progress">
+                    <i style={`width:${progress}%`} />
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+        <div class="mem">
+          <span class="meta">Memory <b>3.1 GB</b> of 6 GB</span>
+          <svg viewBox="0 0 300 70" aria-hidden="true">
+            <path d="M0 64 L30 61 L60 57 L90 46 L120 42 L150 34 L180 27 L210 30 L240 24 L270 26 L300 22 L300 70 L0 70Z" fill="rgba(59,130,246,.18)"></path>
+            <path d="M0 64 L30 61 L60 57 L90 46 L120 42 L150 34 L180 27 L210 30 L240 24 L270 26 L300 22" fill="none" stroke="#60a5fa" stroke-width="1.5"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <figcaption>Drawn with example data.</figcaption>
+  </figure>
+
+  <div class="split">
+    <div class="patch">
+      <pre class="yaml" aria-label="The one-line workflow change"><span class="fa">jobs:</span><span class="fa">  test:</span><span class="del">-    runs-on: ubuntu-24.04</span><span class="add">+    runs-on: ${"{{"} vars.LINUX_RUNNER || 'ubuntu-24.04' {"}}"}</span></pre>
+      <p class="mu">
+        The Runners page shows this patch for each workflow, for you to commit. After that its switch sets the variable,
+        repository by repository, and moves new runs with no commit.
+      </p>
+    </div>
+    <dl class="facts">
+      {
+        facts.map(([term, detail]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

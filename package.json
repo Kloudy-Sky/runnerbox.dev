@@ -5,12 +5,15 @@
   "description": "The site for runnerbox.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "packageManager": "pnpm@10.28.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "tally": "node scripts/threat-tally.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

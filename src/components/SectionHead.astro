@@ -1,0 +1,18 @@
+---
+// A section's kicker, heading and one-line lede. The heading's id is `${id}-title`.
+interface Props {
+  id: string;
+  kicker: string;
+  title: string;
+}
+
+const { id, kicker, title } = Astro.props;
+---
+
+<header class="sec-head">
+  <div>
+    <p class="kk">{kicker}</p>
+    <h2 id={`${id}-title`}>{title}</h2>
+  </div>
+  <p><slot /></p>
+</header>

@@ -1,0 +1,28 @@
+---
+import { reviewSteps, runnerSteps, terminalSteps } from "../data/setup";
+import Place from "./Place.astro";
+---
+
+<section class="first wrap" aria-labelledby="first-title">
+  <div class="first-head">
+    <p class="kk">Setup, from nothing</p>
+    <h2 id="first-title">Code review needs no engineer.</h2>
+    <p class="mu">
+      {reviewSteps.length} steps. {terminalSteps} are commands the app shows you to paste, never ones you write. Runners
+      are different today: preparing a machine for CI jobs is terminal work with sudo, {runnerSteps.length} more steps
+      under <a href="#setup">Setup</a>.
+    </p>
+  </div>
+  <ol class="first-steps">
+    {
+      reviewSteps.map((step, index) => (
+        <li>
+          <span class="step-n num">{String(index + 1).padStart(2, "0")}</span>
+          <Place place={step.place} />
+          <span class="step-t" set:html={step.html} />
+          {step.detail && <span class="step-d" set:html={step.detail} />}
+        </li>
+      ))
+    }
+  </ol>
+</section>
