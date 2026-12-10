@@ -5,12 +5,17 @@ import { writeFile } from "node:fs/promises";
 const REPO = "aeonentertainment/runnerbox";
 const STATUSES = ["Tested in CI", "Tested locally", "Tested", "Coded", "Design"];
 
-const commit = await fetch(`https://api.github.com/repos/${REPO}/commits/main`, {
+// A failed request throws, so an error page never replaces the last good tally.
+const text = async (url, init) => {
+  const response = await fetch(url, init);
+  if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+  return response.text();
+};
+
+const commit = await text(`https://api.github.com/repos/${REPO}/commits/main`, {
   headers: { accept: "application/vnd.github.sha" },
-}).then((response) => response.text());
-const markdown = await fetch(`https://raw.githubusercontent.com/${REPO}/${commit}/docs/threat-model.md`).then((response) =>
-  response.text(),
-);
+});
+const markdown = await text(`https://raw.githubusercontent.com/${REPO}/${commit}/docs/threat-model.md`);
 
 // A row's status is its last cell. Some statuses list parts by status ("Posting ... tested locally"), so the
 // first status named anywhere in the cell counts.
